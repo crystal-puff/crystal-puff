@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crystal Puff | Vape & Shisha Store</title>
+    <style>
+        :root {
+            --bg-black: #0a0a0a;
+            --card-dark: #161616;
+            --primary-red: #e60000;
+            --hover-red: #ff1a1a;
+            --text-white: #ffffff;
+            --text-gray: #b3b3b3;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            padding-bottom: 90px;
+        }
+
+        header {
+            background-color: #000000;
+            border-bottom: 2px solid var(--primary-red);
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            color: var(--primary-red);
+            font-size: 2.2rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-shadow: 0 0 12px rgba(230, 0, 0, 0.6);
+        }
+
+        header p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px 10px;
+            flex-wrap: wrap;
+        }
+
+        .cat-btn {
+            background-color: var(--card-dark);
+            color: var(--text-white);
+            border: 1px solid var(--primary-red);
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .cat-btn.active, .cat-btn:hover {
+            background-color: var(--primary-red);
+            color: var(--text-white);
+        }
+
+        .products-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .product-card {
+            background-color: var(--card-dark);
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            overflow: hidden;
+            text-align: center;
+            padding: 15px;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            border-color: var(--primary-red);
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            background-color: #222;
+            margin-bottom: 12px;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            color: var(--primary-red);
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .qty-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .qty-btn {
+            background-color: #262626;
+            color: var(--text-white);
+            border: 1px solid var(--primary-red);
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .qty-btn:hover {
+            background-color: var(--primary-red);
+        }
+
+        .qty-num {
+            font-size: 1.2rem;
+            font-weight: bold;
+            min-width: 25px;
+        }
+
+        .add-to-cart-btn {
+            background-color: var(--primary-red);
+            color: var(--text-white);
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: var(--hover-red);
+        }
+
+        .floating-cart {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            max-width: 500px;
+            margin: auto;
+            background-color: var(--primary-red);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 20px rgba(230, 0, 0, 0.6);
+            cursor: pointer;
+            z-index: 99;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .modal-content {
+            background-color: var(--card-dark);
+            border: 2px solid var(--primary-red);
+            border-radius: 15px;
+            width: 100%;
+            max-width: 480px;
+            padding: 20px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--primary-red);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .cart-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mini-btn {
+            background-color: #262626;
+            color: white;
+            border: 1px solid var(--primary-red);
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .remove-item {
+            color: var(--primary-red);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+
+        .form-group {
+            margin-top: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            background-color: #0a0a0a;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-red);
+        }
+
+        .checkout-btn {
+            background-color: #25D366;
+            color: #000;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .checkout-btn:hover {
+            background-color: #1ebe5d;
+        }
+
+        .total-box {
+            margin-top: 15px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: right;
+            color: var(--primary-red);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>CRYSTAL PUFF</h1>
+        <p>Vapes • Liquids • Disposables • Shisha</p>
+    </header>
+
+    <div class="categories">
+        <button class="cat-btn active" onclick="filterProducts('all', this)">All</button>
+        <button class="cat-btn" onclick="filterProducts('vapes', this)">Vapes</button>
+        <button class="cat-btn" onclick="filterProducts('liquids', this)">Liquids</button>
+        <button class="cat-btn" onclick="filterProducts('disposables', this)">Disposables</button>
+        <button class="cat-btn" onclick="filterProducts('shisha', this)">Shisha</button>
+    </div>
+
+    <div class="products-container" id="products-list"></div>
+
+    <div class="floating-cart" onclick="openCart()">
+        <span>🛒 View Cart (<span id="cart-count">0</span>)</span>
+        <span><span id="cart-total-bar">0</span> EGP</span>
+    </div>
+
+    <div class="modal" id="cart-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Your Cart</h2>
+                <button class="close-btn" onclick="closeCart()">&times;</button>
+            </div>
+
+            <div id="cart-items-container"></div>
+
+            <div class="total-box">
+                Total: <span id="modal-total">0</span> EGP
+            </div>
+
+            <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" id="cust-name" placeholder="Enter your full name...">
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number *</label>
+                <input type="tel" id="cust-phone" placeholder="01xxxxxxxxx">
+            </div>
+
+            <div class="form-group">
+                <label>Delivery Address *</label>
+                <textarea id="cust-address" rows="2" placeholder="City, Street, Building, Apartment..."></textarea>
+            </div>
+
+            <button class="checkout-btn" onclick="checkoutWhatsApp()">
+                Check Out The Order
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const WHATSAPP_NUMBER = "201098325908";
+
+        const products = [
+            {
+                id: 1,
+                name: "Vaporesso XROS 3",
+                category: "vapes",
+                price: 1450,
+                image: "https://unsplash.com"
+            },
+            {
+                id: 2,
+                name: "Nasty Juice Cush Man 60ml",
+                category: "liquids",
+                price: 450,
+                image: "https://unsplash.com"
+            },
+            {
+                id: 3,
+                name: "Elf Bar 5000 Puffs",
+                category: "disposables",
+                price: 550,
+                image: "https://unsplash.com"
+            },
+            {
+                id: 4,
+                name: "Crystal Glass Shisha",
+                category: "shisha",
+                price: 1800,
+                image: "https://unsplash.com"
+            }
+        ];
+        let quantities = {};
+        let cart = [];
+
+        products.forEach(p => quantities[p.id] = 1);
+
+        function renderProducts(filter = 'all') {
+            const container = document.getElementById('products-list');
+            container.innerHTML = '';
+
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+            filtered.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" class="product-img">
+                    <h3 class="product-title">${product.name}</h3>
+                    <div class="product-price">${product.price} EGP</div>
+                    <div class="qty-box">
+                        <button class="qty-btn" onclick="changeQty(${product.id}, -1)">-</button>
+                        <span class="qty-num" id="qty-${product.id}">${quantities[product.id]}</span>
+                        <button class="qty-btn" onclick="changeQty(${product.id}, 1)">+1</button>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart(${product.id})">Add to Cart</button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterProducts(cat, btnElement) {
+            document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+            renderProducts(cat);
+        }
+
+        function changeQty(id, delta) {
+            if (quantities[id] + delta >= 1) {
+                quantities[id] += delta;
+                document.getElementById(`qty-${id}`).innerText = quantities[id];
+            }
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const qty = quantities[id];
+            const existing = cart.find(item => item.id === id);
+
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                cart.push({ ...product, qty: qty });
+            }
+
+            quantities[id] = 1;
+            document.getElementById(`qty-${id}`).innerText = 1;
+
+            updateCartUI();
+            alert(`Added ${qty} x ${product.name} to your cart!`);
+        }
+
+        function updateCartQty(index, delta) {
+            if (cart[index].qty + delta >= 1) {
+                cart[index].qty += delta;
+            } else {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            document.getElementById('cart-count').innerText = totalCount;
+            document.getElementById('cart-total-bar').innerText = totalPrice;
+            document.getElementById('modal-total').innerText = totalPrice;
+
+            const itemsContainer = document.getElementById('cart-items-container');
+            itemsContainer.innerHTML = '';
+
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = '<p style="color:#888; text-align:center;">Your cart is currently empty.</p>';
+                return;
+            }
+
+            cart.forEach((item, index) => {
+                itemsContainer.innerHTML += `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${item.name}</strong><br>
+                            <small>${item.qty} × ${item.price} EGP = ${item.qty * item.price} EGP</small>
+                        </div>
+                        <div class="cart-controls">
+                            <button class="mini-btn" onclick="updateCartQty(${index}, -1)">-</button>
+                            <span>${item.qty}</span>
+                            <button class="mini-btn" onclick="updateCartQty(${index}, 1)">+1</button>
+                            <button class="remove-item" onclick="removeFromCart(${index})">X</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function openCart() {
+            updateCartUI();
+            document.getElementById('cart-modal').style.display = 'flex';
+        }
+
+        function closeCart() {
+            document.getElementById('cart-modal').style.display = 'none';
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                alert("Your cart is empty! Please add products first.");
+                return;
+            }
+
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+
+            if (!name || !phone || !address) {
+                alert("Please fill in all fields (Name, Phone Number, and Address).");
+                return;
+            }
+
+            let orderText = "*New Order - Crystal Puff*\n\n";
+            orderText += "*Customer Name:* " + name + "\n";
+            orderText += "*Phone:* " + phone + "\n";
+            orderText += "*Address:* " + address + "\n\n";
+            orderText += "*Order Details:*\n";
+
+            let total = 0;
+            cart.forEach(item => {
+                const sub = item.price * item.qty;
+                total += sub;
+                orderText += "- " + item.name + " (Qty: " + item.qty + ") = " + sub + " EGP\n";
+            });
+
+            orderText += "\n*Total Amount:* " + total + " EGP";
+
+            const encodedText = encodeURIComponent(orderText);
+            const whatsappUrl = "https://whatsapp.com" + WHATSAPP_NUMBER + "&text=" + encodedText;
+
+            window.location.href = whatsappUrl;
+        }
+
+        renderProducts();
+    </script>
+</body>
+</html>
