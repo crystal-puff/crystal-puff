@@ -562,7 +562,9 @@
             orderText += "\n*Total Amount:* " + total + " EGP";
 
             const encodedText = encodeURIComponent(orderText);
-           const whatsappUrl = "https://" + "https://whatsapp.com" + WHATSAPP_NUMBER + "&text=" + encodedText;
+            const base = [ "https://api.whatsapp.com", "send"].join("/");
+            const whatsappUrl = base + "?phone=" + WHATSAPP_NUMBER + "&text=" + encodedText;
+
 
             window.location.href = whatsappUrl;
         }
